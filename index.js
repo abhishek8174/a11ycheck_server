@@ -298,30 +298,21 @@ const pa11yOptions = {
   wait: scanType === 'quick' ? 1000 : 2000,
   
   // Optimized Puppeteer config for Render
-  chromeLaunchConfig: {
+chromeLaunchConfig: {
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox',
       '--disable-dev-shm-usage',
       '--disable-gpu',
-      '--disable-web-security',
-      '--disable-features=VizDisplayCompositor',
-      '--disable-backgrounding-occluded-windows',
-      '--disable-renderer-backgrounding',
-      '--disable-field-trial-config',
-      '--disable-back-forward-cache',
-      '--disable-hang-monitor',
-      '--disable-ipc-flooding-protection',
-      '--disable-background-timer-throttling',
+      '--disable-extensions',
       '--memory-pressure-off',
-      '--max_old_space_size=4096',
-      '--single-process',
-      '--no-zygote',
+      '--max_old_space_size=2048',
       ...(deviceType === 'mobile' ? [
         '--user-agent=Mozilla/5.0 (iPhone; CPU iPhone OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15'
       ] : [])
     ],
-    headless: 'new'
+    headless: 'new',
+    executablePath: process.env.CHROME_EXECUTABLE_PATH || undefined
   },
   
   viewport: deviceType === 'mobile' ? {

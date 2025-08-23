@@ -36,9 +36,10 @@ router.post('/', authenticateToken, async (req, res) => {
       standard: 'WCAG2AA',
       wait: 2000,
       timeout: 30000,
-      chromeLaunchConfig: {
-        args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
-      }
+    chromeLaunchConfig: {
+  args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+  executablePath: process.env.CHROME_EXECUTABLE_PATH || undefined
+}
     });
     
     const endTime = Date.now();

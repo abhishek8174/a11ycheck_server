@@ -5,6 +5,6 @@ const {join} = require('path');
  */
 module.exports = {
   cacheDirectory: join(__dirname, '.cache', 'puppeteer'),
-  // Don't download Chromium during npm install in production
-  skipDownload: process.env.NODE_ENV === 'production',
+  // Skip download in production (Render will use system Chrome)
+  skipDownload: process.env.NODE_ENV === 'production' || process.env.PUPPETEER_SKIP_CHROMIUM_DOWNLOAD === 'true',
 };
