@@ -1,0 +1,19 @@
+
+      #
+# render.yaml - CORRECTED BLUEPRINT
+#
+services:
+  - type: web
+    name: a11ycheck_server
+# Make sure this matches your service name on Render
+    # CORRECT: Use 'runtime' instead of 'env'
+    runtime: node
+    plan: free
+    # CORRECT: Chain the dependency installation within the buildCommand
+    # The 'prebuildCommands' property is not valid and has been removed.
+    buildCommand: "apt-get update && apt-get install -yq libatk1.0-0 libatk-bridge2.0-0 libcups2 libgtk-3-0 libgbm1 libasound2 && npm install"
+    startCommand: "node render-start.js"
+    healthCheckPath: /
+    envVars:
+      - key: PUPPETEER_CACHE_DIR
+        value: /opt/render/.cache/puppeteer

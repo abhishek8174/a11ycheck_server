@@ -2,12 +2,11 @@
   "name": "server",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
-    "start": "node render-start.js",
-    "dev": "nodemon index.js",
-    "build": "echo 'No build needed'",
-    "postinstall": "if [ \"$NODE_ENV\" != \"production\" ]; then npx puppeteer browsers install chrome; fi"
-  },
+"scripts": {
+  "start": "node render-start.js",
+  "build": "echo 'Build completed'",
+  "dev": "nodemon index.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
